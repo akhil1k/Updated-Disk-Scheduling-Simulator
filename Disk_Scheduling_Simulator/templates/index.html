@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Disk Scheduling Simulator</title>
+    <link href="/static/style.css" rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  </head>
+  <body>
+    <div class="container">
+      <h1>Disk Scheduling Simulator</h1>
+
+      <div class="controls">
+        <label>Algorithm
+          <select id="algorithm">
+            <option>FCFS</option>
+            <option>SSTF</option>
+            <option>SCAN</option>
+            <option>C-SCAN</option>
+            <option>LOOK</option>
+            <option>C-LOOK</option>
+          </select>
+        </label>
+
+        <label>Direction
+          <select id="direction">
+            <option value="right">Right / Up</option>
+            <option value="left">Left / Down</option>
+          </select>
+        </label>
+
+        <label>Disk size <input id="disk_size" type="number" value="200" min="1" /></label>
+        <label>Head position <input id="head" type="number" value="50" min="0" /></label>
+
+        <label>Requests (comma separated)
+          <textarea id="requests" placeholder="e.g. 45, 10, 90, 30" rows="2"></textarea>
+        </label>
+
+        <div class="buttons">
+          <button id="randomBtn">Generate Random</button>
+          <button id="runBtn">Run Simulation</button>
+          <button id="aiRecommendBtn">AI Recommend</button>
+
+        </div>
+      </div>
+
+      <div class="results">
+        <div class="metrics">
+          <p>Total head movement: <span id="total">-</span></p>
+          <p>Average seek: <span id="avg">-</span></p>
+          <p>Order served: <span id="order">-</span></p>
+        </div>
+        <div class="chart">
+          <canvas id="chart" height="200"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <script src="/static/script.js"></script>
+  </body>
+</html>
